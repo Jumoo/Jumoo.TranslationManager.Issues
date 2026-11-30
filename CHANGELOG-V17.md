@@ -2,6 +2,26 @@
 
 All notable changes to Translation Manager for Umbraco v17, by release tag.
 
+## 17.12.0 (`v17.12.0`)
+
+A feature release. It adds a Content Status page that shows what is missing, out of date or in a job, auto translate that you turn on per set, and Translation Manager settings you can edit in the backoffice. It also fixes connector settings that got lost on save. We recommend upgrading. This release moves to Jumoo.Processing 17.6, so if you also run uSync.Complete, update that to its latest v17 release at the same time.
+
+- Add: a **Content Status** tab in the Translation section. Pick a set and a language to see every page as missing, out of date (with how many versions behind), in a job, or up to date. Click a tile to filter the list. You can pick pages across the list and send them to translation together, or send one from its row. A page in a job links to the job, and a page with changes waiting in the pending queue links to those changes
+- Add: **auto translate** per set. Turn it on in a set's settings, and pages queued when they're saved or published go to the set's default connector without anyone creating a job. If the separate AutoTranslate package is installed, it keeps doing the work instead, so content isn't sent twice ([#111](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/issues/111))
+- Add: Translation Manager's settings and notification settings can be edited and saved in the backoffice. A value set in appsettings.json still wins, and is shown as "Set in appsettings.json". "Translate on save" is now called "Queue changes", which is what it does
+- Add: the starter set created on install has Quick translate on, and the first machine connector you set up becomes its default connector, so Quick translate works without editing the set
+- Add: the Connectors list in Settings groups connectors into AI, Machine translation, File based and Translation services
+- Add: the Translation view on a page flags languages that have changes waiting in the pending queue, and block values in the item view show as blocks instead of a list of raw values
+- Change: a tidy-up of every Translation Manager screen, with clearer labels, coloured status tags, and toggles for on/off settings
+- Fix: saving a connector's settings lost any setting not shown on its settings page. For example, DeepL's Map Glossaries setting was lost, and a disabled connector came back on the next time its settings were saved ([#110](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/issues/110))
+- Fix: approving a job for a page that had no translated version yet failed when the job came from the pending queue
+- Fix: approving in the background reported every page as published, even when one failed. It now shows what was approved and what failed. With background approval turned on, the approve dialog's "Approve in background" option decides how each approval runs
+- Fix: Quick translate said the page was translated and published when the connector hadn't returned the translation yet. It now says the job was sent and is waiting
+- Fix: working out whether a translation is out of date is more accurate. Publishing a page no longer makes its translation look out of date straight away, and Translation Manager's own saves during approval no longer count as changes
+- Fix: archiving a job that was never approved no longer makes its pages show as translated, and bulk translation only sends the pages you picked
+- Fix: the Quick translate button only shows when the page's set can use it
+- Update: the bundled DeepL connector is now 17.4.2 and the Google connector 17.1.2. Jumoo.Processing is 17.6.2, which puts much less load on the database during long runs and adds columns to its own table when the site starts
+
 ## 17.10.0 (`v17.10.0`)
 
 Bug fixes and Umbraco 17.8 readiness. If you use separate content trees for each
