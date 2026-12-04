@@ -22,6 +22,30 @@ A feature release. It adds a Content Status page that shows what is missing, out
 - Fix: the Quick translate button only shows when the page's set can use it
 - Update: the bundled DeepL connector is now 17.4.2 and the Google connector 17.1.2. Jumoo.Processing is 17.6.2, which puts much less load on the database during long runs and adds columns to its own table when the site starts
 
+## 17.11.1 (`v17.11.1`)
+
+A small update to 17.11.0.
+
+- Add: the content picker for bulk translation has a search tab alongside the tree, so you can find pages by name instead of browsing for them
+- Update: Jumoo.Processing is 17.5.4
+
+## 17.11.0 (`v17.11.0`)
+
+A feature release. It adds translate in place, a button to resend a job's notification emails, and a temporary licence for older keys. It also makes translation memory much faster on large sites and fixes Clone to Language for block properties. We recommend upgrading.
+
+- Add: translate in place. Turn it on with `"Translation": { "inPlaceTranslation": true }` to translate a document where it stands, with no translation set. A culture-varying document gets the target language alongside the source, and an invariant document overwrites its own values, saving a new version you can roll back ([#95](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/issues/95))
+- Add: a bell button in the job page footer resends the notification emails for the job's current stage, for when a translator has lost the original email. Received and reviewing jobs resend the Received email, approved and closed jobs the Approved one. Only the email is resent, so nothing else that runs at that stage, such as auto approval, runs again ([#109](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/issues/109))
+- Add: when the licence key is for an older version of Translation Manager, the licence page shows a warning with a button to get a one-off temporary licence. If the licence is set in appsettings, nothing is saved and the page shows the new key and domains to copy there
+- Fix: translation memory slowed down a lot once it held many rows. With 500,000 rows, approving a job no longer scans the memory table for every translated value, and listing, counting and deleting memory now runs in the database. A migration adds two indexes to the memory table
+- Fix: Clone to Language left a culture-variant Block List, Block Grid, Single Block or rich text block property's blocks in the source language, so on the target page they showed as drafts with no content. An invariant block property on a culture-variant page wasn't cloned at all. Both are now cloned to the target language, including nested blocks
+- Fix: the Quick translate button never showed in the Languages box on a page's Translation view
+- Fix: creating a job failed on SQL Server when the job's name was longer than 255 characters, which a long page name could cause. Job names are now cut to 255 characters when they're saved
+- Fix: when translating a page and its children, the suggested job name lost the page's name. It's now "{page name} & Children"
+- Fix: a licence within a month of expiry was replaced with a blank one when the renewal check found no new key. The existing licence is now kept
+- Fix: saving Translation Manager's settings, licence, connector settings or translation sets needed the "Manage translations" permission. Anyone with access to the Settings section can now save them
+- Change: the backoffice client signs in through Umbraco's `configureClient`, so a session that expires during a request asks you to sign in again instead of failing
+- Update: the bundled connectors are now DeepL 17.4.1, Xliff 17.0.3 and AI 17.7.3
+
 ## 17.10.0 (`v17.10.0`)
 
 Bug fixes and Umbraco 17.8 readiness. If you use separate content trees for each
