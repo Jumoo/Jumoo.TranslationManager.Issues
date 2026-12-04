@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in Translation Manager isn't working the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please search the [existing issues](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/issues?q=is%3Aissue) first, in case someone has already hit it.
+
+        Security problems go by email, not here. See [SECURITY.md](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Where does it happen? Pick more than one if you need to.
+      multiple: true
+      options:
+        - Translation sets
+        - Creating or sending a job
+        - Approving and merging translations back
+        - Quick translate or auto translate
+        - Content Status or the pending queue
+        - A connector
+        - Translation memory
+        - Notification emails
+        - Licensing
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we make it happen on our own site?
+      placeholder: |
+        1. Go to ...
+        2. Click on ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: umbraco-version
+    attributes:
+      label: Umbraco version
+      placeholder: e.g. 17.3.2
+    validations:
+      required: true
+  - type: input
+    id: tm-version
+    attributes:
+      label: Translation Manager version
+      placeholder: e.g. 17.12.0
+    validations:
+      required: true
+  - type: input
+    id: connector
+    attributes:
+      label: Connector and version
+      description: The connector the translation set uses, if it matters here.
+      placeholder: e.g. DeepL 17.4.2
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: |
+        Anything about your setup that might matter. Say whether the set uses one content tree with culture-variant pages or a separate tree for each language, and which property editors are involved (Block List, Block Grid, rich text, a third-party editor). Mention other packages if you think they're involved.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: Error messages, log entries from the Umbraco log viewer, or screenshots. Please remove API keys, passwords and anything else private first.

@@ -1,13 +1,16 @@
-# email templates
+# Email templates
 
-This folder contains the internal email template files used for email notifications.
+Copies of the templates Translation Manager can use for its notification emails, one per
+stage of a translation job: `pending.html`, `submitted.html`, `received.html` and
+`approved.html`.
 
-you can take a copy of these files and place them in one of hte following folders to
-override the internal templates:
+To change an email, copy the file into one of these folders on your site, under the site's
+root or under `wwwroot`, and edit it:
 
-## Website Folder
+- `translations/emails/`
+- `emails/`
 
-- emails/
-- translations/emails
-- wwwroot/emails
-- wwwroot/translations/emails.
+If there's no file for a stage, Translation Manager uses its own built-in template.
+
+Values in braces, such as `{jobname}`, `{source}`, `{target}`, `{status}` and
+`{serverName}`, are filled in when the email is sent.
