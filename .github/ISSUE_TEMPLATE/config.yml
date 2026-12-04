@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://docs.jumoo.co.uk/tm/
+    about: Setup, connectors, the translation workflow and extending Translation Manager.
+  - name: Report a security problem
+    url: https://github.com/Jumoo/Jumoo.TranslationManager.Issues/blob/main/SECURITY.md
+    about: Please email security problems to us. Don't open a public issue.
+  - name: Licences and other support
+    url: https://jumoo.co.uk/contact/
+    about: Licence questions, or anything you would rather not post in public.

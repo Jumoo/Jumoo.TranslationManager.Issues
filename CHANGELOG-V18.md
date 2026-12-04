@@ -23,6 +23,23 @@ Brings the 17.12.0 features and fixes to the v18 line: a Content Status page tha
 - Fix: the Quick translate button only shows when the page's set can use it
 - Update: the bundled DeepL connector is now 18.2.2 and the Google connector 18.0.2. Jumoo.Processing is 18.4.2, which puts much less load on the database during long runs and adds columns to its own table when the site starts
 
+## 18.5.0 (`v18.5.0`)
+
+Brings the 17.11.0 features and fixes to the v18 line: a button to resend a job's notification emails, a temporary licence for older keys, much faster translation memory, and Clone to Language fixes for block properties. We recommend upgrading.
+
+- Add: a bell button in the job page footer resends the notification emails for the job's current stage, for when a translator has lost the original email. Received and reviewing jobs resend the Received email, approved and closed jobs the Approved one. Only the email is resent, so nothing else that runs at that stage, such as auto approval, runs again ([#109](https://github.com/Jumoo/Jumoo.TranslationManager.Issues/issues/109))
+- Add: when the licence key is for an older version of Translation Manager, the licence page shows a warning with a button to get a one-off temporary licence. If the licence is set in appsettings, nothing is saved and the page shows the new key and domains to copy there
+- Fix: translation memory slowed down a lot once it held many rows. With 500,000 rows, approving a job no longer scans the memory table for every translated value, and listing, counting and deleting memory now runs in the database. A migration adds two indexes to the memory table
+- Fix: Clone to Language left a culture-variant Block List, Block Grid, Single Block or rich text block property's blocks in the source language, so on the target page they showed as drafts with no content. An invariant block property on a culture-variant page wasn't cloned at all. Both are now cloned to the target language, including nested blocks
+- Fix: the Quick translate button never showed in the Languages box on a page's Translation view
+- Fix: a failed backoffice API call now shows the error notification, instead of being treated as an empty result
+- Fix: the `@jumoo/translate` npm package was missing most of its types in 18.3.2 and 18.4.0, so packages building against it failed with `TS2307`
+- Fix: creating a job failed on SQL Server when the job's name was longer than 255 characters, which a long page name could cause. Job names are now cut to 255 characters when they're saved
+- Fix: when translating a page and its children, the suggested job name lost the page's name. It's now "{page name} & Children"
+- Fix: a licence within a month of expiry was replaced with a blank one when the renewal check found no new key. The existing licence is now kept
+- Fix: saving Translation Manager's settings, licence, connector settings or translation sets needed the "Manage translations" permission. Anyone with access to the Settings section can now save them
+- Update: the bundled connectors now need their latest v18 releases (Google 18.0.1, Microsoft 18.2.1, Xliff 18.0.2, Passthrough 18.0.1, DeepL 18.2.0, AI 18.4.1). Before, NuGet picked the lowest matching version, so sites kept getting older connectors
+
 ## 18.4.0 (`v18.4.0`)
 
 Brings the fixes and new approval options from 17.9.4 and 17.10.0 to the v18 line. If you use a separate content tree for each language, translate culture-variant pages with nested blocks, or want more control over what happens when an approval fails, we recommend upgrading. This release moves to Jumoo.Processing 18.3, so if you also run uSync.Complete, update that to its latest v18 release at the same time. If you run a custom connector that approves translations itself, read the note about failed saves below before you upgrade.
