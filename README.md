@@ -1,4 +1,8 @@
 # Jumoo.TranslationManager.Issues
+
+[![Translation Manager versions](https://releases.jumoo.co.uk/badges/versions/Jumoo.TranslationManager.svg)](https://releases.jumoo.co.uk/package.html?name=Jumoo.TranslationManager)
+[![Translation Manager downloads](https://releases.jumoo.co.uk/badges/downloads/Jumoo.TranslationManager.svg)](https://www.nuget.org/packages/Jumoo.TranslationManager)
+
 Public issue tracker for translation manager.
 
 ## Translation Manager for Umbraco
