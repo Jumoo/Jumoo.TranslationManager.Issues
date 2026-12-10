@@ -42,7 +42,7 @@ Translation Manager follows the Umbraco major version.
 
 Support dates for each version are on the [Jumoo support lifecycle](https://docs.jumoo.co.uk/SupportLifecycles) page.
 
-What changed in each release: [v17 changelog](CHANGELOG-V17.md), [v18 changelog](CHANGELOG-V18.md).
+What changed in each release: [v17 changelog](CHANGELOG-V17.md), [v18 changelog](CHANGELOG-V18.md), [v19 changelog](CHANGELOG-V19.md).
 
 Older versions are out of support, but their changelogs are still here: [v8](CHANGELOG-v8.md), [v9](CHANGELOG-v9.md), [v10](CHANGELOG-V10.md), [v11](CHANGELOG-V11.md), [v10 to v12](CHANGELOG-v10-12-SHARED.md).
 
