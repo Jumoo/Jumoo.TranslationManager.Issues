@@ -2,6 +2,16 @@
 
 All notable changes to Translation Manager for Umbraco v18, by release tag.
 
+## 18.7.0 (`v18.7.0`)
+
+Brings the 17.13.0 changes to the v18 line: connector settings such as API keys are now stored encrypted, what users can see in Translation Manager follows their section access and translation permissions, and the update check sends less. We recommend upgrading.
+
+- Add: connector settings such as API keys and passwords are stored encrypted, using ASP.NET Data Protection (the same approach as Umbraco.AI). Settings you already have are encrypted the next time you save the connector's settings. If you copy a database to another site without its Data Protection keys, those settings read as not set, and the connector's settings page names the ones to enter again
+- Add: a `Translation:EncryptSensitiveSettings` setting. Set it to `false` in appsettings.json to keep connector settings unencrypted, as before
+- Change: what users can see in Translation Manager follows their section access and translation permissions. Jobs and pages in the Translation section need access to that section, and setup and licence screens need the Settings section. Sending to translation needs the Translation or Settings section, or a translation permission. Users with the Manage permission but no Translation section can still use the content app
+- Fix: a local site with no licence showed as unlicensed until it was restarted
+- Change: the update check sends only the installed version, and `Translation:AddOnPing` turns it off
+
 ## 18.6.0 (`v18.6.0`)
 
 Brings the 17.12.0 features and fixes to the v18 line: a Content Status page that shows what is missing, out of date or in a job, auto translate that you turn on per set, and Translation Manager settings you can edit in the backoffice. On v18, Content Status also works for Library element sets. We recommend upgrading. This release moves to Jumoo.Processing 18.4, so if you also run uSync.Complete, update that to its latest v18 release at the same time.
